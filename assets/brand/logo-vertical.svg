@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520">
+  <defs>
+    <linearGradient id="bgVert" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="55%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#115E59" />
+    </linearGradient>
+    <linearGradient id="plusVert" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(192 28)">
+    <rect width="256" height="256" rx="58" fill="url(#bgVert)" />
+    <g transform="scale(0.25)">
+      <path
+        d="M 236 626 L 314 398 Q 326 362 350 392 L 424 510 Q 442 536 460 510 L 534 392 Q 558 362 570 398 L 626 626"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="68"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 678 366 L 788 366 M 733 311 L 733 421"
+        fill="none"
+        stroke="url(#plusVert)"
+        stroke-width="48"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 240 708 Q 512 650 784 694"
+        fill="none"
+        stroke="#5EEAD4"
+        stroke-width="26"
+        stroke-linecap="round"
+        opacity="0.92"
+      />
+    </g>
+  </g>
+  <text
+    x="320"
+    y="392"
+    text-anchor="middle"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+    font-size="84"
+    font-weight="800"
+    letter-spacing="-1.5"
+    fill="#0F172A"
+  >MOVA-SE<tspan fill="#EA580C">+</tspan></text>
+  <text
+    x="320"
+    y="444"
+    text-anchor="middle"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="3.5"
+    fill="#0F766E"
+  >CADA MOVIMENTO CONTA!</text>
+</svg>

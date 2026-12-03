@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="plusGradFg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(512 512) scale(0.82) translate(-512 -512)">
+    <path
+      d="M 236 626 L 314 398 Q 326 362 350 392 L 424 510 Q 442 536 460 510 L 534 392 Q 558 362 570 398 L 626 626"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="64"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 678 366 L 788 366 M 733 311 L 733 421"
+      fill="none"
+      stroke="url(#plusGradFg)"
+      stroke-width="46"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 240 708 Q 512 650 784 694"
+      fill="none"
+      stroke="#5EEAD4"
+      stroke-width="24"
+      stroke-linecap="round"
+      opacity="0.92"
+    />
+  </g>
+</svg>
