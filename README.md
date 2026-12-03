@@ -178,15 +178,13 @@ npm run android
 
 ---
 
-## Build do Executável `.apk` Android
+## Build Local do Executável `.apk` Android
 
-O projeto suporta geração do instalável `.apk` de três formas: **Build Local Android** (Gradle direto na máquina, sem fila), **Release Automática via GitHub Actions** (CI/CD publicando direto em GitHub Releases) e **EAS Build** (perfil `preview`).
+> Para apenas instalar o aplicativo sem compilar localmente, baixe a versão mais recente diretamente na aba **Releases** deste repositório.
 
-### Opção 1: Build Local Android (Expo Prebuild + Gradle — Sem Fila)
+Não é necessário instalar o Android Studio completo; para compilar o `.apk` localmente basta ter o **Java JDK 21** e o **Android Command-Line Tools**.
 
-Não é necessário instalar o Android Studio completo; basta o **Java JDK 21** e o **Android Command-Line Tools**.
-
-#### Dependências nativas exatas (Expo SDK 58 / React Native 0.88)
+### Dependências nativas (Expo SDK 58 / React Native 0.88)
 
 * **Node.js** 20+ (recomendado 22+) e `npm`
 * **Java JDK 21** (ex.: Temurin 21) configurado em `JAVA_HOME`
@@ -199,7 +197,7 @@ Não é necessário instalar o Android Studio completo; basta o **Java JDK 21** 
   * `cmake;3.22.1`
 * Arquivo `.env` preenchido na raiz do projeto
 
-#### Passo a passo (Linux)
+### Passo a passo (Linux)
 
 1. Instale o Android Command-Line Tools em `~/Android/Sdk` (apenas na primeira vez):
 
@@ -251,65 +249,6 @@ android/app/build/outputs/apk/release/app-release.apk
 "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 ```
-
----
-
-### Opção 2: Release Automática via GitHub Actions
-
-O workflow `.github/workflows/android-release.yml` compila automaticamente o `.apk` em `ubuntu-latest` (com Node 22, Java 21, Android SDK 37, NDK 27 e cache Gradle) e publica o arquivo pronto em **GitHub Releases**.
-
-1. No repositório do GitHub, acesse **Settings -> Secrets and variables -> Actions -> New repository secret** e cadastre as 6 variáveis do `.env`:
-   * `EXPO_PUBLIC_FIREBASE_API_KEY`
-   * `EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN`
-   * `EXPO_PUBLIC_FIREBASE_PROJECT_ID`
-   * `EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET`
-   * `EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
-   * `EXPO_PUBLIC_FIREBASE_APP_ID`
-
-2. Dispare uma nova release de uma das duas formas:
-   * **Criando uma tag Git:**
-     ```bash
-     git tag v1.0.0
-     git push origin v1.0.0
-     ```
-   * **Manualmente:** na aba **Actions -> Android APK Release -> Run workflow**, informe a tag desejada (ex.: `v1.0.0`).
-
-Ao finalizar, o arquivo `mova-se-mais-<tag>.apk` fica disponível para download direto na aba **Releases** do repositório.
-
----
-
-### Opção 3: EAS Build (Perfil `preview` -> `.apk`)
-
-O arquivo `eas.json` já define o perfil `preview` com `"buildType": "apk"`.
-
-1. Instale as dependências do projeto e a CLI do EAS:
-
-```bash
-npm install
-npm install -g eas-cli
-```
-
-2. Autentique-se e vincule o projeto ao EAS (apenas na primeira execução):
-
-```bash
-eas login
-eas init
-```
-
-3. Envie as variáveis `EXPO_PUBLIC_FIREBASE_*` para o ambiente `preview`:
-
-```bash
-eas env:push --environment preview --path .env
-```
-
-4. Execute o build do `.apk`:
-
-```bash
-npm run build:apk:eas
-# equivalente a: eas build --platform android --profile preview
-```
-
-5. Ao finalizar, utilize o link ou QR Code exibido no terminal para baixar o `.apk` e instalá-lo no dispositivo Android.
 
 ---
 
